@@ -7,4 +7,5 @@
     <suppress checks="JavadocPackage" files="[\\/]internal[\\/]" />
     <suppress checks="JavadocPackage" files="[\\/]maven-plugin[\\/]" />
     <suppress checks="JavadocPackage" files="[\\/]src[\\/]test[\\/]" />
+    <suppress id="TestClassName" files="^(?!.*[\\/]src[\\/]test[\\/]).*$" />
 </suppressions>

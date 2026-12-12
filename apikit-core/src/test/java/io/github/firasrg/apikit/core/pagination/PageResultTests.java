@@ -26,7 +26,7 @@ class PageResultTests {
 
   @Test
   void totalPages_shouldThrow_whenPageCountExceedsIntRange() {
-    PageResult<Product> result = pageOf(0, 1, Integer.MAX_VALUE + 1L);
+    PageResult<TestProduct> result = pageOf(0, 1, Integer.MAX_VALUE + 1L);
 
     assertThatThrownBy(result::totalPages).isInstanceOf(ArithmeticException.class);
   }
@@ -43,7 +43,7 @@ class PageResultTests {
 
   @Test
   void hasNext_shouldBeFalse_onLastPage() {
-    PageResult<Product> lastPage = pageOf(2, 20, 41);
+    PageResult<TestProduct> lastPage = pageOf(2, 20, 41);
 
     assertThat(lastPage.content()).hasSize(1);
     assertThat(lastPage.hasNext()).isFalse();
@@ -51,7 +51,7 @@ class PageResultTests {
 
   @Test
   void hasNext_shouldBeFalse_onLastPageWhenTotalIsExactMultiple() {
-    PageResult<Product> lastPage = pageOf(1, 20, 40);
+    PageResult<TestProduct> lastPage = pageOf(1, 20, 40);
 
     assertThat(lastPage.content()).hasSize(20);
     assertThat(lastPage.hasNext()).isFalse();
@@ -79,7 +79,7 @@ class PageResultTests {
 
   @Test
   void map_shouldConvertItemsAndKeepMetadata() {
-    PageResult<String> result = pageOf(1, 2, 7).map(Product::name);
+    PageResult<String> result = pageOf(1, 2, 7).map(TestProduct::name);
 
     assertThat(result.content()).containsExactly("Product 3", "Product 4");
     assertThat(result.page()).isEqualTo(1);
@@ -89,8 +89,8 @@ class PageResultTests {
 
   @Test
   void constructor_shouldThrow_whenContentExceedsPageSize() {
-    List<Product> threeProducts =
-        List.of(new Product(1, "A"), new Product(2, "B"), new Product(3, "C"));
+    List<TestProduct> threeProducts =
+        List.of(new TestProduct(1, "A"), new TestProduct(2, "B"), new TestProduct(3, "C"));
 
     assertThatThrownBy(() -> new PageResult<>(threeProducts, 0, 2, 3))
         .isInstanceOf(IllegalArgumentException.class);
@@ -100,17 +100,17 @@ class PageResultTests {
    * Builds the page a repository would return for the given paging values: the content is the slice
    * of products 1..totalElements that falls inside the requested page.
    */
-  private static PageResult<Product> pageOf(int page, int size, long totalElements) {
+  private static PageResult<TestProduct> pageOf(int page, int size, long totalElements) {
     long offset = (long) page * size;
     int count = (int) Math.max(0, Math.min(size, totalElements - offset));
 
-    List<Product> content =
+    List<TestProduct> content =
         LongStream.range(offset, offset + count)
-            .mapToObj(i -> new Product(i + 1, "Product " + (i + 1)))
+            .mapToObj(i -> new TestProduct(i + 1, "Product " + (i + 1)))
             .toList();
 
     return new PageResult<>(content, page, size, totalElements);
   }
 
-  private record Product(long id, String name) {}
+  private record TestProduct(long id, String name) {}
 }

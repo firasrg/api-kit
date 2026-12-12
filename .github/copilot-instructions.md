@@ -37,17 +37,18 @@ config/    checkstyle.xml, checkstyle-suppressions.xml, spotless-xml.prefs
 .github/   copilot-instructions.md, dependabot.yml, workflows/ci.yml
 ```
 
-Below, `core`, `spring`, `plugins` mean the modules above. Do not work on `plugins` unless explicitly asked. Current state: `core` has `exception`, `pagination` (`PageQuery`, `PageResult`, `SortOrder`), `resource` (`Create/Read/Update/Delete/SearchResource`: the controller contracts, a crucial part of the API), `service` (capability services + `CrudService`), and `CrudMapper`. `spring` has `SpringPaging` and `SortableProperties`. Check the tree before assuming anything else exists.
+Below, `core`, `spring`, `plugins` mean the modules above. Do not work on `plugins` unless explicitly asked. Current state: `core` has `exception`, `pagination` (`PageQuery`, `PageResult`, `SortOrder`), `resource` (`Create/Read/Update/Delete/SearchResource`: the controller contracts, a crucial part of the API), `service` (capability services + `CrudService`), `CrudMapper`, and `NoCriteria`. `spring` has `SpringPaging` and `SortableProperties`; `spring.data` has `CoreJpaRepository`, `JpaCreateService`, `JpaReadService`, `JpaUpdateService`, `JpaDeleteService`, and `JpaCrudService`; `spring.web` has `PagingPolicy`, `WebPaging`, `RestCreateResource`, `RestReadResource`, `RestUpdateResource`, `RestDeleteResource`, `RestSearchResource`, `RestCrudResource`, and `ApiKitExceptionHandler`. Check the tree before assuming anything else exists.
 
 - `spring → core` and `plugins → core` only. `core` never depends on `spring` or `plugins`. No cycles. New modules need a proven size/coupling reason.
 - `core` must not depend on Spring, Boot, Spring Data, Hibernate, JPA, Servlet, or MVC. It holds service/CRUD capability contracts, mapper contracts, pagination/sorting/criteria models, exceptions, shared value types.
 - `spring` may use `JpaRepository`, `JpaSpecificationExecutor`, `Specification`, `Page`, `Pageable`, `ProblemDetail`, auto-configuration, configuration properties.
+- `ResourceNotFoundException` accepts an optional resource name; JPA services no longer take a resource-name constructor argument.
 - `plugins` generates editable source only; it is never a runtime dependency. Generated code must not depend on plugin internals.
 
 ## Technology Baseline
 
 - Java 17 minimum; CI on JDK 17, 21, 25. Library modules must stay Java 17 compatible (no newer APIs/features).
-- Target Spring Boot 4.x / Spring Framework 7.x (currently managed via the `spring-boot-dependencies` 4.1.0 BOM in the parent POM). Use `jakarta.*`. Do not support Java 8/11, Boot 1–3, Framework 4–6, or `javax.*`.
+- Target Spring Boot 4.x / Spring Framework 7.x (currently managed via the `spring-boot-dependencies` 4.1.2 BOM in the parent POM). Use `jakarta.*`. Do not support Java 8/11, Boot 1–3, Framework 4–6, or `javax.*`.
 - Maven only, with Maven Wrapper (`mvnw`, `mvnw.cmd`, `.mvn/`). Parent-level `dependencyManagement`, `pluginManagement`, shared properties and quality config; no duplicated versions; prefer BOMs. The project build stays Maven; no Gradle build unless requested.
 - Prefer modern Java (records, switch expressions, sealed types, pattern matching within baseline, immutable values). Readability over clever syntax.
 
@@ -56,7 +57,7 @@ Below, `core`, `spring`, `plugins` mean the modules above. Do not work on `plugi
 Priority order: correctness → public API clarity → type safety → maintainability → composability → backward compatibility → testability → framework-native behavior → performance → convenience.
 
 - Composition over inheritance; small interfaces over large generic hierarchies; explicit over hidden convention; compile-time safety over reflection; standard Java/Spring over custom replacements; no abstraction just to remove a few duplicated lines.
-- **Capability-oriented APIs**: never assume full CRUD. Small contracts (`ReadService<ID,R>`, `CreateService<C,R>`, `UpdateService<ID,U,R>`, `DeleteService<ID>`, `SearchService<F,R>`) composed into `CrudService<ID,C,U,R>`. Read-only, write-only, domain-action, and partial-CRUD resources must stay natural.
+- **Capability-oriented APIs**: never assume full CRUD. Small contracts (`ReadService<ID,F,R>`, `CreateService<C,R>`, `UpdateService<ID,U,R>`, `DeleteService<ID>`, `SearchService<F,R>`) compose into `CrudService<ID,C,U,F,R>`. There is no `list()` service or resource method: search with `null` criteria means no filter and returns everything paged. `NoCriteria` is for resources without filters. Read-only, write-only, domain-action, and partial-CRUD resources must stay natural.
 - **Generics** stay readable: avoid signatures like `AbstractService<E,ID,C,U,R,F,M,REP,SPEC,X>`. Conventional names: `E` entity, `ID` identifier, `C` create, `U` update, `R` response, `F` filter; use descriptive names when clearer.
 - **Spring integration** must feel native. Do not replace `JpaRepository`, `Specification`, `Page`, `Pageable`, `ProblemDetail`, Jakarta Validation, or Spring transactions. Wrap/adapt only for a stable library contract or real added behavior; neutrality must be practical, not ideological. `core` may define its own pagination model to avoid leaking Spring types; `spring` converts to and from Spring types.
 - **Persistence**: Spring Data JPA first, in `spring` only. Reusable repository: `@NoRepositoryBean CoreJpaRepository<E, ID> extends JpaRepository<E, ID>, JpaSpecificationExecutor<E>`. Do not rename Spring Data methods without semantic value. Never assume `Long` IDs.

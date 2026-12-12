@@ -22,27 +22,22 @@ public class JpaUpdateService<E, ID, U, R> implements UpdateService<ID, U, R> {
 
   private final CoreJpaRepository<E, ID> repository;
   private final CrudMapper<E, ?, U, R> mapper;
-  private final String resourceName;
 
   /**
    * Creates the service.
    *
    * @param repository repository of the entity
    * @param mapper mapper used to apply the request and build the response
-   * @param resourceName resource name reported in not-found errors
    */
-  public JpaUpdateService(
-      CoreJpaRepository<E, ID> repository, CrudMapper<E, ?, U, R> mapper, String resourceName) {
+  public JpaUpdateService(CoreJpaRepository<E, ID> repository, CrudMapper<E, ?, U, R> mapper) {
     this.repository = Objects.requireNonNull(repository, "repository");
     this.mapper = Objects.requireNonNull(mapper, "mapper");
-    this.resourceName = Objects.requireNonNull(resourceName, "resourceName");
   }
 
   @Override
   @Transactional
   public R update(ID id, U request) throws ResourceNotFoundException {
-    E entity =
-        repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(resourceName, id));
+    E entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
     mapper.update(request, entity);
     return mapper.toResponse(entity);
   }

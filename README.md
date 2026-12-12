@@ -75,14 +75,27 @@ Compose only the capabilities a resource needs. Contracts are small and generics
 // Typed filter, entity-specific and immutable
 public record ProductCriteria(String name, ProductStatus status, LocalDate createdAfter) {}
 
-// Full CRUD + search: CrudService<ID, C, U, R> composed with SearchService<F, R>
+// Full CRUD + search: CrudService<ID, C, U, F, R>
 public interface ProductService
-    extends CrudService<UUID, CreateProductRequest, UpdateProductRequest, ProductResponse>,
-        SearchService<ProductCriteria, ProductResponse> {}
+    extends CrudService<
+        UUID,
+        CreateProductRequest,
+        UpdateProductRequest,
+        ProductCriteria,
+        ProductResponse> {}
 
 // Read-only resource: expose just what you need
-public interface CountryService extends ReadService<String, CountryResponse> {}
+public interface CountryService
+    extends ReadService<String, CountryCriteria, CountryResponse> {}
+
+// Resources without filters can use NoCriteria:
+public interface CountryWithoutFiltersService
+    extends ReadService<String, NoCriteria, CountryResponse> {}
 ```
+
+`SearchService.search(null, query)` and `SearchResource.search(null, page)` return all resources,
+paged according to `PageQuery`; `null` criteria means no filter. Use `NoCriteria` when a resource
+does not accept filter criteria.
 
 Entities are never exposed through the API. Mapping stays replaceable through
 `CrudMapper<E, C, U, R>` (`toResponse`, `fromCreate`, `update`); hand-written or MapStruct
@@ -102,9 +115,9 @@ mappers both work.
 ## Roadmap
 
 - **Available**: core contracts (services, mapper, resources, pagination, exceptions), Spring
-  pagination/sorting helpers.
-- **Near-term**: Spring Data JPA integration (`CoreJpaRepository`, `Specification` support),
-  Spring MVC resource bindings, `ProblemDetail` error handling, auto-configuration.
+  pagination/sorting helpers, JPA services and `CoreJpaRepository`, Spring MVC resource bindings,
+  and RFC 9457 `ProblemDetail` error handling.
+- **Near-term**: auto-configuration, sample application, and the first release.
 - **Future**: source generators (`apikit-plugins`) for crud, read-only, service, repository,
   controller, mapper, criteria, request and response.
 - **Non-goals**: reactive/WebFlux, custom ORM/DI/validation engines, custom query DSL,

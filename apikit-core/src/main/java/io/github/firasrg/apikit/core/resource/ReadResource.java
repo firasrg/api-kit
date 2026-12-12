@@ -1,13 +1,14 @@
 package io.github.firasrg.apikit.core.resource;
 
 /**
- * Transport-neutral contract for reading a resource by identifier.
+ * Transport-neutral contract for reading resources by identifier or typed criteria.
  *
  * @param <ID> identifier type
+ * @param <F> search-criteria type
  * @param <R> response type
  */
 @SuppressWarnings("java:S119")
-public interface ReadResource<ID, R> {
+public interface ReadResource<ID, F, R> extends SearchResource<F, R> {
 
   /**
    * Returns the resource with the supplied identifier.

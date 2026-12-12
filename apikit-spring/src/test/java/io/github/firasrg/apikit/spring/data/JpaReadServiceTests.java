@@ -16,9 +16,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
 
-/** Exercises {@link JpaSearchService} against a real JPA repository. */
+/** Exercises {@link JpaReadService} against a real JPA repository. */
 @DataJpaTest
-class JpaSearchServiceTests {
+class JpaReadServiceTests {
 
   private static final PageQuery BY_NAME =
       new PageQuery(0, 10, List.of(new SortOrder("productName", SortOrder.Direction.ASC)));
@@ -29,15 +29,15 @@ class JpaSearchServiceTests {
 
   @Autowired private TestProductRepository repository;
 
-  private JpaSearchService<TestProductEntity, UUID, ByCategory, TestProductMapper.View> service;
+  private JpaReadService<TestProductEntity, UUID, ByCategory, TestProductMapper.View> service;
 
   @BeforeEach
   void setUp() {
     service =
-        new JpaSearchService<>(
+        new JpaReadService<>(
             repository,
             new TestProductMapper(),
-            JpaSearchServiceTests::byCategory,
+            JpaReadServiceTests::byCategory,
             SortableProperties.of(Map.of("productName", "name")));
     repository.saveAll(
         List.of(

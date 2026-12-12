@@ -31,7 +31,10 @@ public class ApiKitExceptionHandler extends ResponseEntityExceptionHandler {
 
     ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
     problem.setTitle("Resource not found");
-    problem.setProperty("resource", ex.resource());
+
+    if (ex.resource() != null) {
+      problem.setProperty("resource", ex.resource());
+    }
 
     return problem;
   }

@@ -17,23 +17,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class JpaDeleteService<E, ID> implements DeleteService<ID> {
 
   private final CoreJpaRepository<E, ID> repository;
-  private final String resourceName;
 
   /**
    * Creates the service.
    *
    * @param repository repository of the entity
-   * @param resourceName resource name reported in not-found errors
    */
-  public JpaDeleteService(CoreJpaRepository<E, ID> repository, String resourceName) {
+  public JpaDeleteService(CoreJpaRepository<E, ID> repository) {
     this.repository = Objects.requireNonNull(repository, "repository");
-    this.resourceName = Objects.requireNonNull(resourceName, "resourceName");
   }
 
   @Override
   @Transactional
   public void delete(ID id) throws ResourceNotFoundException {
-    repository.delete(
-        repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(resourceName, id)));
+    repository.delete(repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id)));
   }
 }

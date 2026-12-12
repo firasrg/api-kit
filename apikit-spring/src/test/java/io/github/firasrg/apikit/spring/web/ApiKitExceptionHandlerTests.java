@@ -8,10 +8,16 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import io.github.firasrg.apikit.core.exception.InvalidSortException;
+import io.github.firasrg.apikit.core.exception.ResourceNotFoundException;
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /** Verifies the RFC 9457 mapping of {@link ApiKitExceptionHandler}. */
 class ApiKitExceptionHandlerTests {
@@ -28,6 +34,13 @@ class ApiKitExceptionHandlerTests {
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
         .andExpect(jsonPath("$.title").value("Resource not found"))
         .andExpect(jsonPath("$.resource").value("Product"));
+  }
+
+  @Test
+  void handle_shouldNotIncludeResourceProperty_whenResourceNotFoundIsUnnamed() throws Exception {
+    mvc.perform(get("/unnamed-not-found"))
+        .andExpect(status().isNotFound())
+        .andExpect(jsonPath("$.resource").doesNotExist());
   }
 
   @Test
@@ -56,5 +69,35 @@ class ApiKitExceptionHandlerTests {
     mvc.perform(post("/not-found"))
         .andExpect(status().isMethodNotAllowed())
         .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+  }
+
+  /** Controller that only throws, to exercise the advice. */
+  @RestController
+  static class TestFailingController {
+
+    @GetMapping("/not-found")
+    String notFound() {
+      throw new ResourceNotFoundException("Product", 42);
+    }
+
+    @GetMapping("/unnamed-not-found")
+    String unnamedNotFound() {
+      throw new ResourceNotFoundException((String) null, 42);
+    }
+
+    @GetMapping("/sort")
+    String sort() {
+      throw new InvalidSortException("price");
+    }
+
+    @GetMapping("/locked")
+    String locked() {
+      throw new OptimisticLockingFailureException("stale");
+    }
+
+    @GetMapping("/integrity")
+    String integrity() {
+      throw new DataIntegrityViolationException("violates constraint uk_secret");
+    }
   }
 }

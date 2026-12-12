@@ -13,6 +13,15 @@ public class ResourceNotFoundException extends ApiKitException {
   /**
    * Creates an exception describing a resource that could not be found.
    *
+   * @param id identifier used to look up the resource
+   */
+  public ResourceNotFoundException(Object id) {
+    this("Resource", id);
+  }
+
+  /**
+   * Creates an exception describing a resource with its name that could not be found.
+   *
    * @param resource name of the missing resource
    * @param id identifier used to look up the resource
    */

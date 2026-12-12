@@ -13,7 +13,7 @@ public interface SearchResource<F, R> {
   /**
    * Returns one page of results matching the criteria.
    *
-   * @param criteria filter to apply; implementations must define whether null means "no filter"
+   * @param criteria filter to apply; {@code null} means no filter
    * @param page page index, size, and sort instructions
    * @return the requested page, never null
    */

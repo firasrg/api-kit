@@ -1,4 +1,4 @@
-package io.github.firasrg.apikit.spring;
+package io.github.firasrg.apikit.spring.data;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -10,20 +10,34 @@ import java.util.UUID;
  */
 @Entity
 @SuppressWarnings("checkstyle:MissingJavadocType")
-public class ProductEntity {
+public class TestProductEntity {
 
-  @Id private UUID id = UUID.randomUUID();
+  @Id private final UUID id = UUID.randomUUID();
   private String name;
   private String category;
 
-  protected ProductEntity() {}
+  protected TestProductEntity() {}
 
-  ProductEntity(String name, String category) {
+  TestProductEntity(String name, String category) {
     this.name = name;
     this.category = category;
   }
 
+  UUID getId() {
+    return id;
+  }
+
+  String getCategory() {
+    return category;
+  }
+
   String getName() {
     return name;
+  }
+
+  @SuppressWarnings("checkstyle:HiddenField")
+  void change(String name, String category) {
+    this.name = name;
+    this.category = category;
   }
 }

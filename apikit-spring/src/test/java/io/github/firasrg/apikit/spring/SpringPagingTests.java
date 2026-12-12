@@ -13,7 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 
 /** Verifies conversion between core paging models and Spring Data paging types. */
-class SpringPagingTest {
+class SpringPagingTests {
 
   private static final SortableProperties SORTABLE =
       SortableProperties.of(java.util.Map.of("name", "name", "city", "address.city"));

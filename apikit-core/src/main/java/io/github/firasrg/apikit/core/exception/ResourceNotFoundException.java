@@ -3,7 +3,7 @@ package io.github.firasrg.apikit.core.exception;
 import java.io.Serial;
 
 /** Thrown when a requested resource does not exist. Mapped to HTTP 404 in the web layer. */
-public class ResourceNotFoundException extends RuntimeException {
+public class ResourceNotFoundException extends ApiKitException {
 
   @Serial private static final long serialVersionUID = 1L;
 

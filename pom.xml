@@ -153,8 +153,8 @@
           <artifactId>maven-checkstyle-plugin</artifactId>
           <version>3.6.0</version>
           <configuration>
-            <configLocation>${maven.multiModuleProjectDirectory}/config/checkstyle.xml</configLocation>
-            <propertyExpansion>checkstyle.suppressions.file=${maven.multiModuleProjectDirectory}/config/checkstyle-suppressions.xml</propertyExpansion>
+            <configLocation>${maven.multiModuleProjectDirectory}/checkstyle/rules.xml</configLocation>
+            <propertyExpansion>checkstyle.suppressions.file=${maven.multiModuleProjectDirectory}/checkstyle/suppressions.xml</propertyExpansion>
             <consoleOutput>true</consoleOutput>
             <failOnViolation>true</failOnViolation>
             <violationSeverity>warning</violationSeverity>

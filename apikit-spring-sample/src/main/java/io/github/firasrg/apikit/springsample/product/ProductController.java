@@ -1,6 +1,7 @@
 package io.github.firasrg.apikit.springsample.product;
 
 import io.github.firasrg.apikit.core.service.CrudService;
+import io.github.firasrg.apikit.spring.web.PagingPolicy;
 import io.github.firasrg.apikit.spring.web.RestCrudResource;
 import io.github.firasrg.apikit.springsample.product.ProductDtos.CreateProductRequest;
 import io.github.firasrg.apikit.springsample.product.ProductDtos.ProductCriteria;
@@ -16,6 +17,8 @@ public class ProductController
     implements RestCrudResource<
         UUID, CreateProductRequest, UpdateProductRequest, ProductCriteria, ProductResponse> {
 
+  private static final PagingPolicy PAGING = new PagingPolicy(10, 50);
+
   private final ProductService service;
 
   public ProductController(ProductService service) {
@@ -27,5 +30,10 @@ public class ProductController
           UUID, CreateProductRequest, UpdateProductRequest, ProductCriteria, ProductResponse>
       crudService() {
     return service;
+  }
+
+  @Override
+  public PagingPolicy pagingPolicy() {
+    return PAGING;
   }
 }

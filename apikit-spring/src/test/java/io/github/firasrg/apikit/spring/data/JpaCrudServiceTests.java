@@ -36,6 +36,7 @@ class JpaCrudServiceTests {
   void setUp() {
     service =
         new JpaCrudService<>(
+            "Product",
             repository,
             new TestProductMapper(),
             criteria ->
@@ -128,6 +129,7 @@ class JpaCrudServiceTests {
   void unfiltered_shouldListEverything_whenSearchedWithNoCriteriaOrNull() {
     var service =
         JpaCrudService.unfiltered(
+            "Product",
             repository,
             new TestProductMapper(),
             SortableProperties.of(Map.of("productName", "name")));

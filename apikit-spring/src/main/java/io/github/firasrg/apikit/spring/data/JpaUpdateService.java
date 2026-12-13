@@ -20,6 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @SuppressWarnings("java:S119")
 public class JpaUpdateService<E, ID, U, R> implements UpdateService<ID, U, R> {
 
+  private final String resourceName;
   private final CoreJpaRepository<E, ID> repository;
   private final CrudMapper<E, ?, U, R> mapper;
 
@@ -29,7 +30,9 @@ public class JpaUpdateService<E, ID, U, R> implements UpdateService<ID, U, R> {
    * @param repository repository of the entity
    * @param mapper mapper used to apply the request and build the response
    */
-  public JpaUpdateService(CoreJpaRepository<E, ID> repository, CrudMapper<E, ?, U, R> mapper) {
+  public JpaUpdateService(
+      String resourceName, CoreJpaRepository<E, ID> repository, CrudMapper<E, ?, U, R> mapper) {
+    this.resourceName = Objects.requireNonNull(resourceName, "resourceName");
     this.repository = Objects.requireNonNull(repository, "repository");
     this.mapper = Objects.requireNonNull(mapper, "mapper");
   }
@@ -37,7 +40,8 @@ public class JpaUpdateService<E, ID, U, R> implements UpdateService<ID, U, R> {
   @Override
   @Transactional
   public R update(ID id, U request) throws ResourceNotFoundException {
-    E entity = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(id));
+    E entity =
+        repository.findById(id).orElseThrow(() -> new ResourceNotFoundException(resourceName, id));
     mapper.update(request, entity);
     return mapper.toResponse(entity);
   }

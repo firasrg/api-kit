@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 @SuppressWarnings("java:S119")
 public class JpaReadService<E, ID, F, R> implements ReadService<ID, F, R> {
 
+  private final String resourceName;
   private final CoreJpaRepository<E, ID> repository;
   private final CrudMapper<E, ?, ?, R> mapper;
   private final Function<? super F, ? extends Specification<E>> specification;
@@ -31,16 +32,19 @@ public class JpaReadService<E, ID, F, R> implements ReadService<ID, F, R> {
   /**
    * Creates the service.
    *
+   * @param resourceName name of the resource
    * @param repository repository of the entity
    * @param mapper mapper used to build responses
    * @param specification converts non-null criteria to a specification
    * @param sortable allowed client-facing sort properties
    */
   public JpaReadService(
+      String resourceName,
       CoreJpaRepository<E, ID> repository,
       CrudMapper<E, ?, ?, R> mapper,
       Function<? super F, ? extends Specification<E>> specification,
       SortableProperties sortable) {
+    this.resourceName = Objects.requireNonNull(resourceName, "resourceName");
     this.repository = Objects.requireNonNull(repository, "repository");
     this.mapper = Objects.requireNonNull(mapper, "mapper");
     this.specification = Objects.requireNonNull(specification, "specification");
@@ -53,7 +57,7 @@ public class JpaReadService<E, ID, F, R> implements ReadService<ID, F, R> {
     return repository
         .findById(id)
         .map(mapper::toResponse)
-        .orElseThrow(() -> new ResourceNotFoundException(id));
+        .orElseThrow(() -> new ResourceNotFoundException(resourceName, id));
   }
 
   @Override

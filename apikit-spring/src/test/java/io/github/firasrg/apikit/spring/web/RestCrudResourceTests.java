@@ -142,6 +142,7 @@ class RestCrudResourceTests {
 
     private final InMemoryItems service;
 
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     ItemController(InMemoryItems service) {
       this.service = service;
     }

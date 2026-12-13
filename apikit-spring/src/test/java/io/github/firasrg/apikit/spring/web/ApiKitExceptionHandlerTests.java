@@ -82,7 +82,7 @@ class ApiKitExceptionHandlerTests {
 
     @GetMapping("/unnamed-not-found")
     String unnamedNotFound() {
-      throw new ResourceNotFoundException((String) null, 42);
+      throw new ResourceNotFoundException(null, 42);
     }
 
     @GetMapping("/sort")

@@ -38,6 +38,7 @@ class NoCriteriaBindingTests {
 
     private final AtomicReference<Object> received;
 
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     ThingController(AtomicReference<Object> received) {
       this.received = received;
     }

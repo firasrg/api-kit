@@ -16,6 +16,7 @@
   <modules>
     <module>apikit-core</module>
     <module>apikit-spring</module>
+    <module>apikit-sample</module>
   </modules>
 
   <properties>

@@ -1,4 +1,4 @@
-package io.github.firasrg.apikit.sample;
+package io.github.firasrg.apikit.springsample;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

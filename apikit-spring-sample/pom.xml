@@ -6,7 +6,7 @@
     <artifactId>apikit</artifactId>
     <version>0.1.0-SNAPSHOT</version>
   </parent>
-  <artifactId>apikit-sample</artifactId>
+  <artifactId>apikit-spring-sample</artifactId>
 
   <properties>
     <maven.deploy.skip>true</maven.deploy.skip>

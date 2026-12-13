@@ -31,6 +31,7 @@ Never replace or hide Spring, Spring Data, JPA, Jakarta Validation, Jackson, Mav
 root (io.github.firasrg.apikit)
 ├── apikit-core          (framework-independent contracts and models)
 ├── apikit-spring        (Spring/JPA/Web adapters, auto-configuration, defaults)
+├── apikit-spring-sample (Spring Boot example)
 └── apikit-plugins       (planned, LOW priority, not created yet: development-time generators; Maven is only one possible adapter)
 config/    checkstyle.xml, checkstyle-suppressions.xml, spotless-xml.prefs
 .githooks/ pre-commit, pre-push

@@ -35,6 +35,7 @@ composable contracts for those layers and optional Spring adapters, while stayin
 | --- | --- |
 | `apikit-core` | Framework-independent contracts and models: capability services, `CrudService`, `CrudMapper`, resource contracts, pagination (`PageQuery`, `PageResult`, `SortOrder`), exceptions. No Spring dependency. |
 | `apikit-spring` | Spring / Spring Data JPA / Web adapters and defaults (e.g. `SpringPaging`, `SortableProperties`). Depends on `apikit-core`. |
+| `apikit-spring-sample` | Runnable Product CRUD example. |
 | `apikit-plugins` | Planned: development-time source generators. Not available yet. |
 
 ## Compatibility
@@ -68,6 +69,8 @@ Until a release is published, build and install locally:
 ```
 
 ## Basic usage
+
+> **📌Take a look  at [`apikit-spring-sample`](apikit-spring-sample) for a working example.
 
 Compose only the capabilities a resource needs. Contracts are small and generics stay readable:
 

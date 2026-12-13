@@ -20,8 +20,11 @@ public class ProductService
         ProductCriteria,
         ProductResponse> {
 
+  private static final String RESOURCE_NAME = "Product";
+
   public ProductService(ProductRepository repository, ProductMapper mapper) {
     super(
+        RESOURCE_NAME,
         repository,
         mapper,
         ProductService::toSpecification,

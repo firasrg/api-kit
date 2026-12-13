@@ -40,14 +40,16 @@ public class JpaCrudService<E, ID, C, U, F, R> implements CrudService<ID, C, U, 
    * @param sortable allowed client-facing sort properties
    */
   public JpaCrudService(
+      String resourceName,
       CoreJpaRepository<E, ID> repository,
       CrudMapper<E, C, U, R> mapper,
       Function<? super F, ? extends Specification<E>> specification,
       SortableProperties sortable) {
-    this.readService = new JpaReadService<>(repository, mapper, specification, sortable);
+    this.readService =
+        new JpaReadService<>(resourceName, repository, mapper, specification, sortable);
     this.createService = new JpaCreateService<>(repository, mapper);
-    this.updateService = new JpaUpdateService<>(repository, mapper);
-    this.deleteService = new JpaDeleteService<>(repository);
+    this.updateService = new JpaUpdateService<>(resourceName, repository, mapper);
+    this.deleteService = new JpaDeleteService<>(resourceName, repository);
   }
 
   @Override
@@ -94,10 +96,11 @@ public class JpaCrudService<E, ID, C, U, F, R> implements CrudService<ID, C, U, 
    * @param <R> response type
    */
   public static <E, ID, C, U, R> JpaCrudService<E, ID, C, U, NoCriteria, R> unfiltered(
+      String resourceName,
       CoreJpaRepository<E, ID> repository,
       CrudMapper<E, C, U, R> mapper,
       SortableProperties sortable) {
     return new JpaCrudService<>(
-        repository, mapper, criteria -> Specification.unrestricted(), sortable);
+        resourceName, repository, mapper, criteria -> Specification.unrestricted(), sortable);
   }
 }

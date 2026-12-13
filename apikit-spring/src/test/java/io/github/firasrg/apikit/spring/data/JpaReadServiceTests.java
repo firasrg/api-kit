@@ -35,6 +35,7 @@ class JpaReadServiceTests {
   void setUp() {
     service =
         new JpaReadService<>(
+            "Product",
             repository,
             new TestProductMapper(),
             JpaReadServiceTests::byCategory,

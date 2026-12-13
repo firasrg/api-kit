@@ -70,7 +70,7 @@ Until a release is published, build and install locally:
 
 ## Basic usage
 
-> **📌Take a look  at [`apikit-spring-sample`](apikit-spring-sample) for a working example.
+> 📌 Take a look at [`apikit-spring-sample`](apikit-spring-sample) for a working example.
 
 Compose only the capabilities a resource needs. Contracts are small and generics stay readable:
 
@@ -104,8 +104,17 @@ Entities are never exposed through the API. Mapping stays replaceable through
 `CrudMapper<E, C, U, R>` (`toResponse`, `fromCreate`, `update`); hand-written or MapStruct
 mappers both work.
 
-> The Spring defaults and auto-configuration are still being built out. See the
-> [roadmap](#roadmap) for what is available today.
+## Pagination
+
+Search endpoints accept `page`, `size` and `sort`. The page size defaults to 20, with a
+maximum of 100; larger requests return `400`. Override it per resource:
+
+```java
+@Override
+public PagingPolicy pagingPolicy() {
+  return new PagingPolicy(10, 50);
+}
+```
 
 ## Design principles
 
@@ -118,9 +127,9 @@ mappers both work.
 ## Roadmap
 
 - **Available**: core contracts (services, mapper, resources, pagination, exceptions), Spring
-  pagination/sorting helpers, JPA services and `CoreJpaRepository`, Spring MVC resource bindings,
-  and RFC 9457 `ProblemDetail` error handling.
-- **Near-term**: auto-configuration, sample application, and the first release.
+  pagination/sorting helpers, JPA services and `CoreJpaRepository`, Spring MVC resource
+  bindings, RFC 9457 `ProblemDetail` error handling with auto-configuration, and a sample app.
+- **Near-term**: first release to Maven Central, global paging properties.
 - **Future**: source generators (`apikit-plugins`) for crud, read-only, service, repository,
   controller, mapper, criteria, request and response.
 - **Non-goals**: reactive/WebFlux, custom ORM/DI/validation engines, custom query DSL,

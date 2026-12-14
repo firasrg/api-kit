@@ -1,5 +1,5 @@
 #!/bin/sh
-case "$1" in main|release/*|dependabot/*|revert-*) exit 0 ;; esac
+case "$1" in main|develop|release/*|dependabot/*|revert-*) exit 0 ;; esac
 
 if [ "${#1}" -gt 100 ]; then
   echo "Branch name exceeds 100 characters (${#1})." >&2

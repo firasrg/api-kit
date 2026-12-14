@@ -33,8 +33,8 @@ root (io.github.firasrg.apikit)
 ├── apikit-spring        (Spring/JPA/Web adapters, auto-configuration, defaults)
 ├── apikit-spring-sample (Spring Boot example)
 └── apikit-plugins       (planned, LOW priority, not created yet: development-time generators; Maven is only one possible adapter)
-config/    checkstyle.xml, checkstyle-suppressions.xml, spotless-xml.prefs
-.githooks/ pre-commit, pre-push
+checkstyle/ rules.xml, suppressions.xml
+.githooks/  pre-commit, commit-msg, pre-push, branch-name-check.sh
 .github/   copilot-instructions.md, dependabot.yml, workflows/ci.yml
 ```
 

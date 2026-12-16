@@ -10,8 +10,7 @@ handling and controller (resource) contracts.
 
 > Strong defaults, explicit behavior, type safety, composability, replaceability, minimal framework magic.
 
-> **Status: pre-1.0.** The API is evolving and may change between minor versions. Not yet published
-> to Maven Central.
+> **Status: pre-1.0.** The API is evolving and may change between minor versions.
 
 ## Why
 
@@ -49,24 +48,18 @@ composable contracts for those layers and optional Spring adapters, while stayin
 
 ## Installation
 
-Coordinates (current development version `0.1.0-SNAPSHOT`):
+Available on Maven Central:
 
 ```xml
 <dependency>
   <groupId>io.github.firasrg</groupId>
   <artifactId>apikit-spring</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
 `apikit-spring` brings `apikit-core` transitively. Use `apikit-core` alone if you only need the
 framework-independent contracts.
-
-Until a release is published, build and install locally:
-
-```bash
-./mvnw clean install
-```
 
 ## Basic usage
 
@@ -126,10 +119,8 @@ public PagingPolicy pagingPolicy() {
 
 ## Roadmap
 
-- **Available**: core contracts (services, mapper, resources, pagination, exceptions), Spring
-  pagination/sorting helpers, JPA services and `CoreJpaRepository`, Spring MVC resource
-  bindings, RFC 9457 `ProblemDetail` error handling with auto-configuration, and a sample app.
-- **Near-term**: first release to Maven Central, global paging properties.
+- **Available**: core contracts, pagination and sorting, Spring Data JPA services, Spring MVC
+  resource bindings, `ProblemDetail` error handling and web auto-configuration.
 - **Future**: source generators (`apikit-plugins`) for crud, read-only, service, repository,
   controller, mapper, criteria, request and response.
 - **Non-goals**: reactive/WebFlux, custom ORM/DI/validation engines, custom query DSL,

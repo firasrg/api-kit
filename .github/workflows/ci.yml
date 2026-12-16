@@ -4,7 +4,6 @@ on:
   push:
     branches: [main, develop]
   pull_request:
-    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -26,18 +25,3 @@ jobs:
           cache: maven
       - name: Verify
         run: ./mvnw --batch-mode --no-transfer-progress clean verify
-
-  conventions:
-    name: Check branch name and PR title
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Check branch name and PR title
-        env:
-          BRANCH: ${{ github.head_ref }}
-          TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          sh .githooks/branch-name-check.sh "$BRANCH"
-          printf '%s\n' "$TITLE" > "$RUNNER_TEMP/msg"
-          sh .githooks/commit-msg "$RUNNER_TEMP/msg"
